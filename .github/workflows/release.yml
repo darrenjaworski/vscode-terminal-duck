@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -68,3 +69,6 @@ jobs:
             --notes-file release-notes.md \
             ${{ steps.prerelease.outputs.flag }} \
             terminal-duck-*.vsix
+
+      - name: Publish to Visual Studio Marketplace
+        run: npx @vscode/vsce publish --oidc --packagePath terminal-duck-*.vsix
